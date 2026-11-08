@@ -3,11 +3,8 @@ import { StyleSheet, type TextStyle } from 'react-native';
 
 export type Scheme = 'light' | 'dark';
 export type AppearancePref = 'system' | Scheme;
-/**
- * Type in whatever font the phone uses, in DM Sans (the original look), in Quicksand, or the
- * phone's font with titles in Great Vibes or Bebas Neue.
- */
-export type FontPref = 'phone' | 'classic' | 'script' | 'rounded' | 'bebas';
+/** Type in whatever font the phone uses, or in DM Sans, the original look. */
+export type FontPref = 'phone' | 'classic';
 /** The colours: Candle (the original) or one of the lilac looks. Each comes in light and dark. */
 export type ThemeName = 'candle' | 'lilac' | 'lavender' | 'misty';
 
@@ -322,49 +319,25 @@ export const themes: Record<ThemeName, Record<Scheme, Palette>> = {
 };
 
 type FontStyle = Pick<TextStyle, 'fontFamily' | 'fontWeight'>;
-/** Big screen titles and the name on Home; a script or poster font needs its own size and spacing. */
-type TitleStyle = FontStyle & Pick<TextStyle, 'fontSize' | 'letterSpacing' | 'lineHeight'>;
-export type Fonts = Record<'display' | 'body' | 'bodyMedium' | 'bodyBold', FontStyle> & { title: TitleStyle };
-
-const phone: Fonts = {
-  display: { fontWeight: '700' },
-  body: { fontWeight: '400' },
-  bodyMedium: { fontWeight: '500' },
-  bodyBold: { fontWeight: '700' },
-  title: {},
-};
+export type Fonts = Record<'display' | 'body' | 'bodyMedium' | 'bodyBold', FontStyle>;
 
 /*
  * Styles spread one of these (`...fonts.bodyBold`) rather than naming a font file,
- * so the same screens work in every set.
+ * so the same screens work in either set.
  */
 export const fontSets: Record<FontPref, Fonts> = {
   // No family at all, so Android draws the text in the phone's own font, the same as its home screen.
-  phone,
+  phone: {
+    display: { fontWeight: '700' },
+    body: { fontWeight: '400' },
+    bodyMedium: { fontWeight: '500' },
+    bodyBold: { fontWeight: '700' },
+  },
   classic: {
     display: { fontFamily: 'DMSans_700Bold' },
     body: { fontFamily: 'DMSans_400Regular' },
     bodyMedium: { fontFamily: 'DMSans_500Medium' },
     bodyBold: { fontFamily: 'DMSans_700Bold' },
-    title: {},
-  },
-  // The phone's font, with titles and your name written in a flowing script.
-  script: {
-    ...phone,
-    title: { fontFamily: 'GreatVibes_400Regular', fontWeight: '400', fontSize: 44, lineHeight: 56, letterSpacing: 0 },
-  },
-  // Soft and rounded everywhere.
-  rounded: {
-    display: { fontFamily: 'Quicksand_700Bold' },
-    body: { fontFamily: 'Quicksand_500Medium' },
-    bodyMedium: { fontFamily: 'Quicksand_600SemiBold' },
-    bodyBold: { fontFamily: 'Quicksand_700Bold' },
-    title: {},
-  },
-  // The phone's font, with tall poster titles.
-  bebas: {
-    ...phone,
-    title: { fontFamily: 'BebasNeue_400Regular', fontWeight: '400', fontSize: 40, lineHeight: 44, letterSpacing: 0.6 },
   },
 };
 

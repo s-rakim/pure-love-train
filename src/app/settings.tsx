@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Platform, Pressable, Text, View, type TextStyle } from 'react-native';
+import { Alert, Platform, Pressable, Text, View } from 'react-native';
 
 import { AccountCard } from '../components/AccountCard';
 import { PairingCard } from '../components/PairingCard';
@@ -19,13 +19,9 @@ const APPEARANCES: { value: AppearancePref; label: string }[] = [
   { value: 'dark', label: 'Dark' },
 ];
 
-// Each font's chip is written in that font, so you can see it before picking.
-const FONTS: { value: FontPref; label: string; preview?: TextStyle }[] = [
-  { value: 'phone', label: "My phone's font", preview: { fontFamily: undefined } },
-  { value: 'classic', label: 'DM Sans', preview: { fontFamily: 'DMSans_500Medium' } },
-  { value: 'script', label: 'Great Vibes', preview: { fontFamily: 'GreatVibes_400Regular', fontWeight: '400', fontSize: 19 } },
-  { value: 'rounded', label: 'Quicksand', preview: { fontFamily: 'Quicksand_600SemiBold' } },
-  { value: 'bebas', label: 'Bebas Neue', preview: { fontFamily: 'BebasNeue_400Regular', fontWeight: '400', fontSize: 17, letterSpacing: 0.6 } },
+const FONTS: { value: FontPref; label: string }[] = [
+  { value: 'phone', label: "My phone's font" },
+  { value: 'classic', label: 'DM Sans' },
 ];
 
 const THEMES: { value: ThemeName; label: string }[] = [
@@ -170,20 +166,18 @@ export default function Settings() {
         </View>
         <Body muted style={{ fontSize: 13 }}>Each theme has a light and a dark version, following the setting above.</Body>
         <Eyebrow>Font</Eyebrow>
-        <View style={styles.wrap}>
+        <Row>
           {FONTS.map((f) => (
             <Chip
               key={f.value}
               label={f.label}
-              labelStyle={f.preview}
-              selected={(state.font ?? 'phone') === f.value}
+              selected={(state.font === 'classic' ? 'classic' : 'phone') === f.value}
               onPress={() => update((s) => ({ ...s, font: f.value }))}
             />
           ))}
-        </View>
+        </Row>
         <Body muted style={{ fontSize: 13 }}>
-          Your phone's font is whatever you've picked in your phone's settings, the same as on your home screen. Great
-          Vibes and Bebas Neue are for titles and your name; everything else stays in your phone's font.
+          Your phone's font is whatever you've picked in your phone's settings, the same as on your home screen.
         </Body>
         {Platform.OS === 'android' ? (
           <>
@@ -285,7 +279,6 @@ function Stepper({ label, value, onChange }: { label: string; value: number; onC
 
 const useStyles = makeStyles((colors, fonts) => ({
   themes: { flexDirection: 'row', flexWrap: 'wrap', gap: space(3) },
-  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space(2) },
   swatch: { width: '47%', flexGrow: 1, borderWidth: 2, borderRadius: radius.md, padding: space(1.5), gap: space(1.5) },
   swatchPreview: { height: 56, borderRadius: radius.sm, padding: space(2.5), justifyContent: 'center' },
   swatchCard: {

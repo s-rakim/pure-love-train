@@ -263,7 +263,7 @@ const useStyles = makeStyles((colors, fonts) => ({
   screen: { flex: 1, backgroundColor: colors.background },
   glow: { position: 'absolute', top: 0, left: 0, right: 0, height: 360 },
   scrollContent: { padding: space(5), gap: space(4) },
-  title: { ...fonts.display, fontSize: 30, color: colors.ink, letterSpacing: -0.8, ...fonts.title },
+  title: { ...fonts.display, fontSize: 30, color: colors.ink, letterSpacing: -0.8 },
   heading: { ...fonts.display, fontSize: 20, color: colors.ink, letterSpacing: -0.4 },
   body: { ...fonts.body, fontSize: 15, lineHeight: 22, color: colors.inkSoft },
   eyebrow: { ...fonts.bodyBold, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase' },
