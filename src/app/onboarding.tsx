@@ -10,7 +10,7 @@ import { resetPassword } from '../lib/firebase';
 import { isValidKey } from '../lib/dates';
 import { useStore } from '../lib/store';
 import { normalizeServerUrl } from '../lib/sync';
-import { isPrivateHttp } from '../lib/syncCore';
+import { DEFAULT_SERVER_URL, isPrivateHttp } from '../lib/syncCore';
 import { makeStyles, space, useTheme } from '../theme';
 
 export default function Onboarding() {
@@ -27,7 +27,7 @@ export default function Onboarding() {
 
   const [restoring, setRestoring] = useState(false);
   const [method, setMethod] = useState<'google' | 'email' | 'code'>('google');
-  const [serverUrl, setServerUrl] = useState('');
+  const [serverUrl, setServerUrl] = useState(DEFAULT_SERVER_URL);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');

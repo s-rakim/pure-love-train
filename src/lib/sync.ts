@@ -28,7 +28,7 @@ export async function request<T>(sync: Pick<SyncState, 'serverUrl'> & { token?: 
   try {
     res = await fetch(`${sync.serverUrl}${path}`, { ...init, headers });
   } catch {
-    throw new Error(`Can't reach ${sync.serverUrl}. Check the address and that Tailscale is on.`);
+    throw new Error(`Can't reach ${sync.serverUrl}. Check the address and your internet connection.`);
   }
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.error ?? `The server answered ${res.status}`);

@@ -19,6 +19,9 @@ services:
       # Encrypts what the server keeps on disk. Make one with `openssl rand -hex 32`, put it in .env
       # and keep a copy somewhere safe (a password manager): without it the data can't be read.
       - DATA_KEY=${DATA_KEY:-}
+      # Set to 1 when the server sits behind `tailscale funnel` (or another proxy that adds
+      # X-Forwarded-For), so rate limits count each caller instead of the proxy as one.
+      - TRUST_PROXY=${TRUST_PROXY:-}
     volumes:
       - pure-love-data:/data
     # Nothing in the container needs to change itself or gain privileges.
