@@ -17,6 +17,7 @@ import type { CycleSettings, Period, SharedCycle } from './cycle';
 import type { DateKey } from './dates';
 import { DATE_IDEAS } from './questions';
 import { packPicks, PICKS_KEY, unpackPicks } from './picksStorage';
+import { publicServerUrl } from './syncCore';
 
 export type Person = 'me' | 'partner';
 
@@ -214,6 +215,7 @@ export async function loadSavedState(): Promise<State | null> {
     const token = state.sync.token || (await SecureStore.getItemAsync(TOKEN_KEY)) || '';
     state.sync = { ...state.sync, token };
   }
+  if (state.sync) state.sync = { ...state.sync, serverUrl: publicServerUrl(state.sync.serverUrl) };
   return state;
 }
 
