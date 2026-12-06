@@ -4,7 +4,7 @@ import { describe, it } from 'node:test';
 
 import { packPicks, unpackPicks } from '../picksStorage.ts';
 import type { State } from '../store';
-import { applyRecords, backupOf, fingerprint, isPrivateHttp, outgoingRecords, pendingChanges, type PulledRecord } from '../syncCore.ts';
+import { applyRecords, backupOf, fingerprint, isPrivateHttp, outgoingRecords, publicServerUrl, DEFAULT_SERVER_URL, pendingChanges, type PulledRecord } from '../syncCore.ts';
 
 const ME = 'me-id';
 const PARTNER = 'partner-id';
@@ -387,5 +387,13 @@ describe('view-once moments', () => {
     s = applyRecords(s, [rec('couple', 'restores', { days: ['2026-10-09'] })]);
     assert.deepEqual(s.restores, ['2026-10-03', '2026-10-09']);
     assert.ok(pendingChanges(s, '2026-10-13').some((c) => c.id === 'restores'));
+  });
+});
+
+describe('public server address', () => {
+  it('moves phones paired over Tailscale to the public address and leaves others alone', () => {
+    assert.equal(publicServerUrl('http://100.120.105.81:8787'), DEFAULT_SERVER_URL);
+    assert.equal(publicServerUrl('http://bazaar:8787'), DEFAULT_SERVER_URL);
+    assert.equal(publicServerUrl('https://example.com'), 'https://example.com');
   });
 });

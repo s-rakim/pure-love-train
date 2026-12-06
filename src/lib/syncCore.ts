@@ -22,6 +22,14 @@ const SHARED = new Set(['dateIdea', 'couple', 'coupon', 'letter']);
  */
 export const DEFAULT_SERVER_URL = process.env.EXPO_PUBLIC_SERVER_URL || 'https://bazaar.tail7d7af2.ts.net:8443';
 
+/** Tailnet-only addresses of the same server, which phones paired before the public one existed. */
+const TAILNET_ADDRESSES = [/^https?:\/\/100\.120\.105\.81(:8787)?\/?$/i, /^https?:\/\/bazaar(\.tail7d7af2\.ts\.net)?:8787\/?$/i];
+
+/** Moves a phone paired over Tailscale to the public address, so syncing works without Tailscale. */
+export function publicServerUrl(serverUrl: string): string {
+  return TAILNET_ADDRESSES.some((re) => re.test(serverUrl.trim())) ? DEFAULT_SERVER_URL : serverUrl;
+}
+
 /**
  * Whether plain http to this address stays private: a Tailscale address, a MagicDNS
  * name, or this computer. Anywhere else, the token and photos would cross the network unencrypted.
