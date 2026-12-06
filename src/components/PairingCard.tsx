@@ -6,7 +6,7 @@ import { relativeTime } from '../lib/dates';
 import { useNames } from '../lib/hooks';
 import { useStore } from '../lib/store';
 import { createSpace, joinSpace, normalizeServerUrl, signOut, signOutOthers, syncOnce } from '../lib/sync';
-import { isPrivateHttp } from '../lib/syncCore';
+import { DEFAULT_SERVER_URL, isPrivateHttp } from '../lib/syncCore';
 import { makeStyles, radius, space, useTheme } from '../theme';
 import { Body, Button, Card, Eyebrow, Field, Row } from './ui';
 
@@ -16,7 +16,7 @@ export function PairingCard() {
   const styles = useStyles();
   const { state, update } = useStore();
   const names = useNames();
-  const [serverUrl, setServerUrl] = useState(state.sync?.serverUrl ?? '');
+  const [serverUrl, setServerUrl] = useState(state.sync?.serverUrl ?? DEFAULT_SERVER_URL);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState<'create' | 'join' | 'sync' | null>(null);
   const [error, setError] = useState<string | null>(null);

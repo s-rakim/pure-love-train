@@ -17,6 +17,12 @@ export type PulledRecord = SyncRecord & { author: string; seq: number };
 const SHARED = new Set(['dateIdea', 'couple', 'coupon', 'letter']);
 
 /**
+ * The public sync server, reached through Tailscale Funnel so phones without Tailscale can sync.
+ * Set EXPO_PUBLIC_SERVER_URL at build time to point the app somewhere else.
+ */
+export const DEFAULT_SERVER_URL = process.env.EXPO_PUBLIC_SERVER_URL || 'https://bazaar.tail7d7af2.ts.net:8443';
+
+/**
  * Whether plain http to this address stays private: a Tailscale address, a MagicDNS
  * name, or this computer. Anywhere else, the token and photos would cross the network unencrypted.
  */

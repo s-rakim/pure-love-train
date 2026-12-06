@@ -9,6 +9,7 @@ import { restoreWithGoogle } from '../lib/account';
 import { isValidKey } from '../lib/dates';
 import { useStore } from '../lib/store';
 import { normalizeServerUrl } from '../lib/sync';
+import { DEFAULT_SERVER_URL } from '../lib/syncCore';
 import { makeStyles, space, useTheme } from '../theme';
 
 export default function Onboarding() {
@@ -24,7 +25,7 @@ export default function Onboarding() {
   const canContinue = me.trim() && partner.trim() && sinceValid;
 
   const [restoring, setRestoring] = useState(false);
-  const [serverUrl, setServerUrl] = useState('');
+  const [serverUrl, setServerUrl] = useState(DEFAULT_SERVER_URL);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
