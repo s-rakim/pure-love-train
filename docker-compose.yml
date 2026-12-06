@@ -8,6 +8,9 @@ services:
       # To reach it at the machine's Tailscale address instead, set BIND_ADDRESS to that address
       # (like 100.101.102.103) in a .env file next to this one. Never use 0.0.0.0.
       - "${BIND_ADDRESS:-127.0.0.1}:8787:8787"
+      # For `tailscale funnel --bg --https=8443 http://127.0.0.1:8788`, which makes the server public
+      # so phones without Tailscale can sync. Tailscale can't proxy to its own address, hence this port.
+      - "127.0.0.1:8788:8787"
     environment:
       # For "Sign in with Google": the web client ID from Google Cloud (the private-pure-love-train project).
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-529095023717-042ckc3i9c3lmel8aggmn524o5vm7lfu.apps.googleusercontent.com}
